@@ -1,0 +1,15 @@
+bin/
+obj/
+vendor/build/
+.vs/
+*.user
+TestResults/
+*.log
+distributable/**/*.exe
+distributable/**/*.txt
+distributable/**/ini/
+distributable/**/map/
+distributable/**/*log*/
+distributable/**/!*!/
+distributable/MsgServer/*.ini
+!distributable/MsgServer/shell.ini

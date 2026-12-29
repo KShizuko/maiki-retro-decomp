@@ -1,0 +1,262 @@
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "afxres.h"
+
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(65001)
+#endif
+
+#ifdef APSTUDIO_INVOKED
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\TerrainEffectEditor.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""l.chs\\afxres.rc""          // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif
+
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\TerrainEffectEditor.ico"
+IDI_ICON_PLAY           ICON    DISCARDABLE     "res\\icon1.ico"
+IDI_ICON_STOP           ICON    DISCARDABLE     "res\\ico00001.ico"
+
+IDD_TERRAINEFFECTEDITOR_DIALOG DIALOGEX 0, 0, 680, 447
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "地效魔法编辑器"
+FONT 9, "宋体"
+BEGIN
+    CONTROL         135,IDC_MAIN_PIC,"Static",SS_BITMAP,0,0,533,400
+    PUSHBUTTON      "CANCEL",IDCANCEL,0,17,50,14,NOT WS_VISIBLE
+    PUSHBUTTON      "OK",IDOK,0,0,50,14,NOT WS_VISIBLE
+    PUSHBUTTON      "居    中",IDC_BUTTON_TOCENTEL,0,401,50,14
+    LISTBOX         IDC_LIST,533,0,81,285,LBS_SORT | LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    PUSHBUTTON      "添    加",IDC_BUTTON_ADD,341,414,50,14
+    PUSHBUTTON      "加    载",IDC_BUTTON_LOAD,0,417,50,14
+    PUSHBUTTON      "存    储",IDC_BUTTON_SAVE,0,433,50,14
+    CONTROL         "是否显示网格",IDC_CHECK_CELL,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,51,435,63,10
+    PUSHBUTTON      "刷    新",IDC_BUTTON_FLASH,341,400,50,14
+    EDITTEXT        IDC_EDIT_DELAY,125,400,90,14,ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EDIT_OFFSETX,250,400,90,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_LIFE,125,416,90,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "显示延时（毫秒）:",IDC_STATIC,54,403,69,8
+    EDITTEXT        IDC_EDIT_OFFSETY,250,416,90,14,ES_AUTOHSCROLL
+    LTEXT           "X偏移:",IDC_STATIC,219,403,25,8
+    LTEXT           "Y偏移:",IDC_STATIC,219,419,25,8
+    LISTBOX         IDC_LIST_EDIT,614,0,65,252,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "更     新",IDC_BUTTON1,405,501,74,14,NOT WS_VISIBLE
+    PUSHBUTTON      "复     制",IDC_BUTTON2,405,515,74,14,NOT WS_VISIBLE
+    ICON            IDI_ICON_PLAY,IDC_BB_PLAYER,361,463,20,20
+    PUSHBUTTON      "删除",IDC_BUTTON_DEL,659,255,20,14
+    PUSHBUTTON      "移    动",IDC_BUTTON4,405,487,74,14,NOT WS_VISIBLE
+    ICON            IDI_ICON_STOP,IDC_BB_STOP,331,464,20,20
+    PUSHBUTTON      "播    放",IDC_BUTTON_PLAY,391,400,50,14
+    PUSHBUTTON      "停    止",IDC_BUTTON_STOP,391,414,50,14
+    PUSHBUTTON      "设置",IDC_BUTTON_SET,639,255,20,14
+    LTEXT           "随机延时（毫秒）:",IDC_STATIC,54,417,72,8
+    PUSHBUTTON      "刷新",IDC_BUTTON7,619,255,20,14
+    PUSHBUTTON      "新    建",IDC_BUTTON_NEW,441,400,50,14
+    COMBOBOX        IDC_COMBO_S,534,358,69,83,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_D,534,372,69,75,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "普通",IDC_BUTTON_M1,534,301,69,14
+    PUSHBUTTON      "高亮叠加",IDC_BUTTON_M2,534,315,69,14
+    PUSHBUTTON      "普通叠加",IDC_BUTTON_M3,534,331,69,14
+    PUSHBUTTON      "加暗",IDC_BUTTON_M4,534,345,69,14
+    PUSHBUTTON      "更新到  3Deffect.ini",IDC_BUTTON_UPDATETOFILE,619,270,
+                    60,26,BS_MULTILINE
+    PUSHBUTTON      "人物面板",IDC_BUTTON_HERO,620,297,58,12
+    LISTBOX         IDC_LIST_PART,534,386,69,61,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "地效",IDC_RADIO_G,"Button",BS_AUTORADIOBUTTON | 
+                    BS_PUSHLIKE | WS_GROUP,493,401,40,14
+    CONTROL         "人物",IDC_RADIO_H,"Button",BS_AUTORADIOBUTTON | 
+                    BS_PUSHLIKE,493,416,40,14
+    CONTROL         "武器",IDC_RADIO_W,"Button",BS_AUTORADIOBUTTON | 
+                    BS_PUSHLIKE,493,431,40,16
+    PUSHBUTTON      "全部",IDC_BUTTON_ALL,536,286,26,14
+    PUSHBUTTON      "筛选",IDC_BUTTON_SELECT,573,287,26,14
+    PUSHBUTTON      "更换地图",IDC_BUTTON_LOADDMAP,441,414,50,14
+    CONTROL         "Slider1",IDC_SLIDER_ZOOM,"msctls_trackbar32",TBS_BOTH | 
+                    TBS_NOTICKS | WS_TABSTOP,125,432,325,15
+    LTEXT           "Static",IDC_STATIC_ZOOM,455,434,33,8
+    PUSHBUTTON      "克隆",IDC_BUTTON_CLONEPLYAER,620,309,59,14
+    LISTBOX         IDC_LIST_VMESH,605,327,72,101,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "编辑并覆盖",IDC_BUTTON_EDITRECOVER,603,433,72,14
+    PUSHBUTTON      "编辑并拷贝",IDC_BUTTON_EDITCPOY,554,459,72,14
+END
+
+IDD_DIALOG_EXIT DIALOG DISCARDABLE  0, 0, 185, 48
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "退出确认按钮"
+FONT 10, "System"
+BEGIN
+    DEFPUSHBUTTON   "取  消",IDCANCEL,118,28,43,14
+    DEFPUSHBUTTON   "确  定",IDOK,22,28,43,14
+    LTEXT           "按""确定""按钮退出编辑，按取消按钮继续编辑。",
+                    IDC_STATIC,18,5,166,8
+    ICON            IDR_MAINFRAME,IDC_STATIC,0,0,20,20
+END
+
+IDD_DIALOG_NEW DIALOG DISCARDABLE  0, 0, 179, 41
+STYLE DS_MODALFRAME | WS_POPUP
+FONT 10, "System"
+BEGIN
+    PUSHBUTTON      "取消新建",IDCANCEL,88,27,91,14
+    DEFPUSHBUTTON   "确认新建",IDOK,1,27,82,14
+    LTEXT           "新建将会导致未保存工作丢失。",IDC_STATIC,28,2,148,9
+    ICON            IDR_MAINFRAME,IDC_STATIC,0,0,20,20
+    LTEXT           "在进行新建操作前请确认已经保存。",IDC_STATIC,28,13,145,
+                    8
+END
+
+IDD_DIALOG_HERO DIALOGEX 0, 0, 116, 371
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+EXSTYLE WS_EX_TOOLWINDOW
+FONT 10, "System"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,231,52,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,231,69,50,14
+    LISTBOX         IDC_LIST_WEAPON,0,8,36,363,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_LIST_ACTION,84,8,32,348,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_LIST_ARMOR,36,8,48,363,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "男",IDC_BUTTON_MAN,82,357,16,14
+    PUSHBUTTON      "女",IDC_BUTTON_WOMAN,100,357,16,14
+    LTEXT           "Weapon",IDC_STATIC,0,0,29,8
+    LTEXT           "Armor",IDC_STATIC,37,0,29,8
+    LTEXT           "Action",IDC_STATIC,88,0,29,8
+END
+
+
+#ifndef _MAC
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "\0"
+            VALUE "FileDescription", "TerrainEffectEditor Microsoft 基础类应用程序\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "TerrainEffectEditor\0"
+            VALUE "LegalCopyright", "版权所有 (C) 2003\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "TerrainEffectEditor.EXE\0"
+            VALUE "ProductName", "TerrainEffectEditor 应用程序\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+#endif
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_TERRAINEFFECTEDITOR_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 673
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 440
+    END
+
+    IDD_DIALOG_EXIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 178
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 41
+    END
+
+    IDD_DIALOG_NEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 172
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 34
+    END
+
+    IDD_DIALOG_HERO, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 109
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 364
+    END
+END
+#endif
+
+IDB_BITMAP1             BITMAP  DISCARDABLE     "res\\7_1767.BMP"
+#endif
+
+#ifndef APSTUDIO_INVOKED
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE 4, 2
+#pragma code_page(936)
+#endif
+#include "res\TerrainEffectEditor.rc2"
+#include "l.chs\afxres.rc"
+#endif
+
+#endif
+

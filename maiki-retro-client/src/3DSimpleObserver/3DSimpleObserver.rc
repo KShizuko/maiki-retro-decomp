@@ -1,0 +1,203 @@
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "afxres.h"
+
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(65001)
+#endif
+
+#ifdef APSTUDIO_INVOKED
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\3DSimpleObserver.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""l.chs\\afxres.rc""          // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif
+
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\3DSimpleObserver.ico"
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 235, 55
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 3DSimpleObserver"
+FONT 9, "宋体"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
+    LTEXT           "3DSimpleObserver 1.0 版",IDC_STATIC,40,10,119,8,
+                    SS_NOPREFIX
+    LTEXT           "版权所有 (C) 2003",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "确定",IDOK,178,7,50,14,WS_GROUP
+END
+
+IDD_MY3DSIMPLEOBSERVER_DIALOG DIALOGEX 0, 0, 655, 425
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "3DObserver【简化版本】"
+FONT 9, "宋体"
+BEGIN
+    CONTROL         "一号",IDC_RADIO1,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED | WS_GROUP,406,413,32,10
+    CONTROL         "二号",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,451,413,32,
+                    10
+    CONTROL         "三号",IDC_RADIO3,"Button",BS_AUTORADIOBUTTON,492,413,32,
+                    10
+    CONTROL         "四号",IDC_RADIO4,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,533,413,32,10
+    DEFPUSHBUTTON   "确定",IDOK,0,0,50,8,NOT WS_VISIBLE | WS_DISABLED
+    PUSHBUTTON      "取消",IDCANCEL,54,0,50,8,NOT WS_VISIBLE | WS_DISABLED
+    CONTROL         135,IDC_PIC_MAIN,"Static",SS_BITMAP | SS_NOTIFY | 
+                    WS_TABSTOP,0,0,533,400
+    CONTROL         "头发",IDC_CHECK_HAIR,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,5,411,32,10
+    CONTROL         "左手武器",IDC_CHECK_LW,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,37,411,43,10
+    CONTROL         "右手武器",IDC_CHECK_RW,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,85,411,44,10
+    PUSHBUTTON      "退出",IDC_BUTTON_EXIT,579,395,76,29
+    GROUPBOX        "视图选择",IDC_STATIC,0,402,216,21
+    COMBOBOX        IDC_COMBO_ACTION,535,1,120,398,CBS_SIMPLE | CBS_SORT | 
+                    WS_VSCROLL
+    CONTROL         "我只想测试单个动作",IDC_CHECK_SINGLE_ACTION,"Button",
+                    BS_AUTOCHECKBOX | NOT WS_VISIBLE | WS_TABSTOP,24,359,88,
+                    10
+    GROUPBOX        "动作控制",IDC_STATIC,17,350,264,21,NOT WS_VISIBLE
+    PUSHBUTTON      "重载本动作",IDC_BUTTON_RELOAD_ACTION,113,356,53,14,NOT 
+                    WS_VISIBLE
+    LTEXT           "祯间隔:",IDC_STATIC,170,358,29,8,NOT WS_VISIBLE
+    EDITTEXT        IDC_EDIT_FI,203,356,50,14,ES_AUTOHSCROLL | ES_NUMBER | 
+                    NOT WS_VISIBLE
+    LTEXT           "毫秒",IDC_STATIC,257,358,19,8,NOT WS_VISIBLE
+    EDITTEXT        IDC_EDIT_LOOK,449,358,40,14,ES_AUTOHSCROLL | ES_NUMBER | 
+                    NOT WS_VISIBLE
+    GROUPBOX        "角色选择",IDC_STATIC,400,403,176,21
+    PUSHBUTTON      "设置人物编号",IDC_BUTTON_SETLOOK,380,358,64,14,NOT 
+                    WS_VISIBLE
+    CONTROL         "动作循环",IDC_CHECK_LOOP,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,133,411,44,10
+    PUSHBUTTON      "播",IDC_BUTTON1,216,410,23,14
+    PUSHBUTTON      "停",IDC_BUTTON2,240,410,20,14
+    PUSHBUTTON      "上帧",IDC_BUTTON3,260,410,27,14
+    PUSHBUTTON      "下帧",IDC_BUTTON4,288,410,28,14
+    PUSHBUTTON      "慢播",IDC_BUTTON5,317,410,27,14
+    PUSHBUTTON      "+",IDC_BUTTON_IN,347,410,16,14
+    PUSHBUTTON      "-",IDC_BUTTON_OUT,365,410,16,14
+    PUSHBUTTON      "=",IDC_BUTTON_OUT2,383,410,16,14
+    CONTROL         "披风",IDC_CHECKMANTEL,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,182,411,25,10
+END
+
+
+#ifndef _MAC
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "\0"
+            VALUE "FileDescription", "3DSimpleObserver Microsoft 基础类应用程序\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "3DSimpleObserver\0"
+            VALUE "LegalCopyright", "版权所有 (C) 2003\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "3DSimpleObserver.EXE\0"
+            VALUE "ProductName", "3DSimpleObserver 应用程序\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+#endif
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+
+    IDD_MY3DSIMPLEOBSERVER_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 648
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 424
+    END
+END
+#endif
+
+IDB_BITMAP1             BITMAP  DISCARDABLE     "res\\7_1767.BMP"
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_ABOUTBOX            "关于 3DSimpleObserver(&A)..."
+END
+
+#endif
+
+#ifndef APSTUDIO_INVOKED
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE 4, 2
+#pragma code_page(936)
+#endif
+#include "res\3DSimpleObserver.rc2"
+#include "l.chs\afxres.rc"
+#endif
+
+#endif
+

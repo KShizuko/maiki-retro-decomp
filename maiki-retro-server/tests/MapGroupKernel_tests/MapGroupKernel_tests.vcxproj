@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{948B07C0-200C-41FB-A2B2-84B98C780BA7}</ProjectGuid>
+    <RootNamespace>MapGroupKernel_tests</RootNamespace>
+    <ProjectName>MapGroupKernel_tests</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <Import Project="..\..\props\maiki-common.props" />
+  <Import Project="..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;..\..\src\MsgServer\MapGroupKernel;..\..\src\MsgServer\MapGroupKernel\NetWork;..\..\src\GameBaseCodeMT;..\..\src\Common;..\..\src\Comm;..\..\src\MsgServer\share;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>MAPGROUP_KERNEL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>NEW_EUDEMON;MAPGROUP_KERNEL;NO_ZLONG_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="MapGroupKernel_module.cpp" />
+    <ClCompile Include="MsgTalk_tests.cpp" />
+    <ClCompile Include="NetMsg_tests.cpp" />
+    <ClCompile Include="protocol_tests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Common\Common.vcxproj">
+      <Project>{42846444-D0F6-496D-BDF8-3A45EA68A864}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\Comm\Comm.vcxproj">
+      <Project>{A3F2D610-8E77-451F-918A-3B6CF043EBF3}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\GameBaseCodeMT\GameBaseCodeMT.vcxproj">
+      <Project>{183CCCAD-2211-4845-834C-3ACF1BA976CE}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\MapData\MapData.vcxproj">
+      <Project>{2260033E-9F7C-4982-8632-E035359102E1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\MsgServer\MapGroupKernel\MapGroupKernel.vcxproj">
+      <Project>{0E9C16C6-7D39-48EF-AC4E-47BDF2514BA2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\MsgServer\ServerSocket\ServerSocket.vcxproj">
+      <Project>{979255AA-2BF3-42A8-AE43-B5ADD093A470}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\MsgServer\WorldKernel\WorldKernel.vcxproj">
+      <Project>{4327D362-7A1C-4026-940F-21E0D2E0071D}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

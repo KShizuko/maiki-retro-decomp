@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{076C582E-0461-4A79-BFFC-314E10530615}</ProjectGuid>
+    <RootNamespace>C3_CORE_DLL_tests</RootNamespace>
+    <ProjectName>C3_CORE_DLL_tests</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;..\..\src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>d3d9.lib;windowscodecs.lib;ole32.lib;user32.lib;$(SolutionDir)obj\C3_CORE_DLL\$(Configuration)\d3dx8compat.obj;$(SolutionDir)obj\C3_CORE_DLL\$(Configuration)\jpegenc.obj;$(SolutionDir)bin\$(Configuration)\C3_CORE_DLL.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="c3_common_tests.cpp" />
+    <ClCompile Include="c3_d3d9_tests.cpp" />
+    <ClCompile Include="c3_datafile_tests.cpp" />
+    <ClCompile Include="c3_key_tests.cpp" />
+    <ClCompile Include="c3_phy_tests.cpp" />
+    <ClCompile Include="DnFile_tests.cpp" />
+    <ClCompile Include="c3_shape_tests.cpp" />
+    <ClCompile Include="c3_ptcl_tests.cpp" />
+    <ClCompile Include="c3_camera_tests.cpp" />
+    <ClCompile Include="c3_scene_tests.cpp" />
+    <ClCompile Include="d3dx8math_tests.cpp" />
+    <ClCompile Include="jpegenc_tests.cpp" />
+    <ClCompile Include="loaders_tests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\C3_CORE_DLL\C3_CORE_DLL.vcxproj">
+      <Project>{9FD37B1B-48F0-4CB0-BB62-4A074C571DED}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

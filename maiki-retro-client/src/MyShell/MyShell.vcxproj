@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F93D4A4D-15D6-4966-BD67-B77D689D2E5A}</ProjectGuid>
+    <RootNamespace>MyShell</RootNamespace>
+    <ProjectName>MyShell</ProjectName>
+    <Keyword>MFCProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\C3_CORE_DLL\include;..\3DGameMap;..\3DRole;..\3DRole\Network;..\3dbasecode;..\ndsound;..\datamodule;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_ANALYSIS_ON;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>ws2_32.lib;netapi32.lib;winmm.lib;dinput8.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>MYSHELL_ARCHER_TEST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <Link>
+      <AdditionalDependencies>quartz.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><ForcedIncludeFiles>..\Shims\RuntimeNumber.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
+    <Link><AdditionalDependencies>legacy_stdio_float_rounding.obj;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Shims\RuntimeClock.cpp" />
+    <ClCompile Include="..\Shims\RuntimeStart.cpp" />
+    <ClCompile Include="BkWnd.cpp" />
+    <ClCompile Include="DlgAct.cpp" />
+    <ClCompile Include="DlgAddAuction.cpp" />
+    <ClCompile Include="DlgAucPackage.cpp" />
+    <ClCompile Include="DlgBidAuction.cpp" />
+    <ClCompile Include="DlgBigmap.cpp" />
+    <ClCompile Include="DlgBlack.cpp" />
+    <ClCompile Include="DlgChat.cpp" />
+    <ClCompile Include="DlgConfirm.cpp" />
+    <ClCompile Include="DlgDepot.cpp" />
+    <ClCompile Include="DlgDice.cpp" />
+    <ClCompile Include="DlgDiceList.cpp" />
+    <ClCompile Include="DlgEffigy.cpp" />
+    <ClCompile Include="DlgEmbed.cpp" />
+    <ClCompile Include="DlgEmblemBuy.cpp" />
+    <ClCompile Include="DlgEmotion.cpp" />
+    <ClCompile Include="DlgEnemy.cpp" />
+    <ClCompile Include="DlgEnmState.cpp" />
+    <ClCompile Include="DlgEquip.cpp" />
+    <ClCompile Include="DlgFacState.cpp" />
+    <ClCompile Include="DlgFrdState.cpp" />
+    <ClCompile Include="DlgFriend.cpp" />
+    <ClCompile Include="DlgGroup.cpp" />
+    <ClCompile Include="DlgHawk.cpp" />
+    <ClCompile Include="DlgHead.cpp" />
+    <ClCompile Include="DlgHelp.cpp" />
+    <ClCompile Include="DlgIdentify.cpp" />
+    <ClCompile Include="DlgImprove.cpp" />
+    <ClCompile Include="DlgInsHelp.cpp" />
+    <ClCompile Include="DlgKnightage.cpp" />
+    <ClCompile Include="DlgKnightageBase.cpp" />
+    <ClCompile Include="DlgKnightageBillBoard.cpp" />
+    <ClCompile Include="DlgKnightageEnemy.cpp" />
+    <ClCompile Include="DlgKnightageMemList.cpp" />
+    <ClCompile Include="DlgKnightageState.cpp" />
+    <ClCompile Include="DlgKongfu.cpp" />
+    <ClCompile Include="DlgLay.cpp" />
+    <ClCompile Include="DlgLevWord.cpp" />
+    <ClCompile Include="DlgListBox.cpp" />
+    <ClCompile Include="DlgLog.cpp" />
+    <ClCompile Include="DlgLogin.cpp" />
+    <ClCompile Include="DlgLogo.cpp" />
+    <ClCompile Include="DlgMagic.cpp" />
+    <ClCompile Include="DlgMain.cpp" />
+    <ClCompile Include="DlgMipmap.cpp" />
+    <ClCompile Include="DlgMonster.cpp" />
+    <ClCompile Include="DlgMonsterDepot.cpp" />
+    <ClCompile Include="DlgMonsterEvolve.cpp" />
+    <ClCompile Include="DlgMonsterHatch.cpp" />
+    <ClCompile Include="DlgMonsterHeads.cpp" />
+    <ClCompile Include="DlgMonsterImprove.cpp" />
+    <ClCompile Include="DlgMonsterNpc.cpp" />
+    <ClCompile Include="DlgMonsterSkill.cpp" />
+    <ClCompile Include="DlgMpcBooth.cpp" />
+    <ClCompile Include="DlgMpcGoods.cpp" />
+    <ClCompile Include="DlgMsg.cpp" />
+    <ClCompile Include="DlgMsgReceive.cpp" />
+    <ClCompile Include="DlgMsgSend.cpp" />
+    <ClCompile Include="DlgNorMsg.cpp" />
+    <ClCompile Include="DlgNpcBooth.cpp" />
+    <ClCompile Include="DlgNpcBuy.cpp" />
+    <ClCompile Include="DlgNpcEquip.cpp" />
+    <ClCompile Include="DlgNpcFace.cpp" />
+    <ClCompile Include="DlgOther.cpp" />
+    <ClCompile Include="DlgPk.cpp" />
+    <ClCompile Include="DlgPlayerTaskGet.cpp" />
+    <ClCompile Include="DlgPlayerTaskList.cpp" />
+    <ClCompile Include="DlgPlayerTaskView.cpp" />
+    <ClCompile Include="DlgProgress.cpp" />
+    <ClCompile Include="DlgProIntro.cpp" />
+    <ClCompile Include="DlgQGood.cpp" />
+    <ClCompile Include="DlgQuery.cpp" />
+    <ClCompile Include="DlgQuery_Role.cpp" />
+    <ClCompile Include="DlgRoleChoose.cpp" />
+    <ClCompile Include="DlgRoleCreate.cpp" />
+    <ClCompile Include="DlgSchoolList.cpp" />
+    <ClCompile Include="DlgServerSel.cpp" />
+    <ClCompile Include="DlgSetup.cpp" />
+    <ClCompile Include="DlgSetup_Chat.cpp" />
+    <ClCompile Include="DlgSetup_Graph.cpp" />
+    <ClCompile Include="DlgSetup_Hotkey.cpp" />
+    <ClCompile Include="DlgSetup_Music.cpp" />
+    <ClCompile Include="DlgSkill.cpp" />
+    <ClCompile Include="DlgSkill_HotKey.cpp" />
+    <ClCompile Include="DlgStoneGoods.cpp" />
+    <ClCompile Include="DlgTalk.cpp" />
+    <ClCompile Include="DlgTalkAct.cpp" />
+    <ClCompile Include="DlgTalkTarget.cpp" />
+    <ClCompile Include="DlgTask.cpp" />
+    <ClCompile Include="DlgTaskItem.cpp" />
+    <ClCompile Include="DlgTaskKiller.cpp" />
+    <ClCompile Include="DlgTaskMonster.cpp" />
+    <ClCompile Include="DlgTaskUpItem.cpp" />
+    <ClCompile Include="DlgTboardDetial.cpp" />
+    <ClCompile Include="DlgTboardList.cpp" />
+    <ClCompile Include="DlgTeacherBoard.cpp" />
+    <ClCompile Include="DlgTitleBar.cpp" />
+    <ClCompile Include="DlgTrade.cpp" />
+    <ClCompile Include="DlgTxtAction.cpp" />
+    <ClCompile Include="DlgXp.cpp" />
+    <ClCompile Include="MenuGroup.cpp" />
+    <ClCompile Include="MenuPetAtk.cpp" />
+    <ClCompile Include="MenuTalk.cpp" />
+    <ClCompile Include="MyButton.cpp" />
+    <ClCompile Include="MyCheck.cpp" />
+    <ClCompile Include="MyCombo.cpp" />
+    <ClCompile Include="MyEdit.cpp" />
+    <ClCompile Include="MyEditRect.cpp" />
+    <ClCompile Include="MyGrid.cpp" />
+    <ClCompile Include="MyImage.cpp" />
+    <ClCompile Include="MyList.cpp" />
+    <ClCompile Include="MyPackButton.cpp" />
+    <ClCompile Include="MyProgress.cpp" />
+    <ClCompile Include="MyScrollButton.cpp" />
+    <ClCompile Include="MyShell.cpp" />
+    <ClCompile Include="MyShellDlg.cpp" />
+    <ClCompile Include="MySlider.cpp" />
+    <ClCompile Include="MyStatic.cpp" />
+    <ClCompile Include="ServerStatus.cpp" />
+    <ClCompile Include="StdAfx.cpp" />
+    <ClCompile Include="TestStatic.cpp" />
+    <ClCompile Include="webbrowser.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DlgNorMsg.h" />
+    <ClInclude Include="BkWnd.h" />
+    <ClInclude Include="DlgAct.h" />
+    <ClInclude Include="DlgAddAuction.h" />
+    <ClInclude Include="DlgAucPackage.h" />
+    <ClInclude Include="DlgBidAuction.h" />
+    <ClInclude Include="DlgBigmap.h" />
+    <ClInclude Include="DlgBlack.h" />
+    <ClInclude Include="DlgChat.h" />
+    <ClInclude Include="DlgConfirm.h" />
+    <ClInclude Include="DlgDepot.h" />
+    <ClInclude Include="DlgDice.h" />
+    <ClInclude Include="DlgDiceList.h" />
+    <ClInclude Include="DlgEffigy.h" />
+    <ClInclude Include="DlgEmbed.h" />
+    <ClInclude Include="DlgEmblemBuy.h" />
+    <ClInclude Include="DlgEmotion.h" />
+    <ClInclude Include="DlgEnemy.h" />
+    <ClInclude Include="DlgEnmState.h" />
+    <ClInclude Include="DlgEquip.h" />
+    <ClInclude Include="DlgFacState.h" />
+    <ClInclude Include="DlgFrdState.h" />
+    <ClInclude Include="DlgFriend.h" />
+    <ClInclude Include="DlgGroup.h" />
+    <ClInclude Include="DlgHawk.h" />
+    <ClInclude Include="DlgHead.h" />
+    <ClInclude Include="DlgHelp.h" />
+    <ClInclude Include="DlgIdentify.h" />
+    <ClInclude Include="DlgImprove.h" />
+    <ClInclude Include="DlgInsHelp.h" />
+    <ClInclude Include="DlgKnightage.h" />
+    <ClInclude Include="DlgKnightageBase.h" />
+    <ClInclude Include="DlgKnightageBillBoard.h" />
+    <ClInclude Include="DlgKnightageEnemy.h" />
+    <ClInclude Include="DlgKnightageMemList.h" />
+    <ClInclude Include="DlgKnightageState.h" />
+    <ClInclude Include="DlgKongfu.h" />
+    <ClInclude Include="DlgLay.h" />
+    <ClInclude Include="DlgLevWord.h" />
+    <ClInclude Include="DlgListBox.h" />
+    <ClInclude Include="DlgLog.h" />
+    <ClInclude Include="DlgLogin.h" />
+    <ClInclude Include="DlgLogo.h" />
+    <ClInclude Include="DlgMagic.h" />
+    <ClInclude Include="DlgMain.h" />
+    <ClInclude Include="DlgMipmap.h" />
+    <ClInclude Include="DlgMonster.h" />
+    <ClInclude Include="DlgMonsterDepot.h" />
+    <ClInclude Include="DlgMonsterEvolve.h" />
+    <ClInclude Include="DlgMonsterHatch.h" />
+    <ClInclude Include="DlgMonsterHeads.h" />
+    <ClInclude Include="DlgMonsterImprove.h" />
+    <ClInclude Include="DlgMonsterNpc.h" />
+    <ClInclude Include="DlgMonsterSkill.h" />
+    <ClInclude Include="DlgMpcBooth.h" />
+    <ClInclude Include="DlgMpcGoods.h" />
+    <ClInclude Include="DlgMsg.h" />
+    <ClInclude Include="DlgMsgReceive.h" />
+    <ClInclude Include="DlgMsgSend.h" />
+    <ClInclude Include="DlgNpcBooth.h" />
+    <ClInclude Include="DlgNpcBuy.h" />
+    <ClInclude Include="DlgNpcEquip.h" />
+    <ClInclude Include="DlgNpcFace.h" />
+    <ClInclude Include="DlgOther.h" />
+    <ClInclude Include="DlgPk.h" />
+    <ClInclude Include="DlgPlayerTaskGet.h" />
+    <ClInclude Include="DlgPlayerTaskList.h" />
+    <ClInclude Include="DlgPlayerTaskView.h" />
+    <ClInclude Include="DlgProgress.h" />
+    <ClInclude Include="DlgProIntro.h" />
+    <ClInclude Include="DlgQGood.h" />
+    <ClInclude Include="DlgQuery.h" />
+    <ClInclude Include="DlgQuery_Role.h" />
+    <ClInclude Include="DlgRoleChoose.h" />
+    <ClInclude Include="DlgRoleCreate.h" />
+    <ClInclude Include="DlgSchoolList.h" />
+    <ClInclude Include="DlgServerSel.h" />
+    <ClInclude Include="DlgSetup.h" />
+    <ClInclude Include="DlgSetup_Chat.h" />
+    <ClInclude Include="DlgSetup_Graph.h" />
+    <ClInclude Include="DlgSetup_Hotkey.h" />
+    <ClInclude Include="DlgSetup_Music.h" />
+    <ClInclude Include="DlgSkill.h" />
+    <ClInclude Include="DlgSkill_HotKey.h" />
+    <ClInclude Include="DlgStoneGoods.h" />
+    <ClInclude Include="DlgTalk.h" />
+    <ClInclude Include="DlgTalkAct.h" />
+    <ClInclude Include="DlgTalkTarget.h" />
+    <ClInclude Include="DlgTask.h" />
+    <ClInclude Include="DlgTaskItem.h" />
+    <ClInclude Include="DlgTaskKiller.h" />
+    <ClInclude Include="DlgTaskMonster.h" />
+    <ClInclude Include="DlgTaskUpItem.h" />
+    <ClInclude Include="DlgTboardDetial.h" />
+    <ClInclude Include="DlgTboardList.h" />
+    <ClInclude Include="DlgTeacherBoard.h" />
+    <ClInclude Include="DlgTitleBar.h" />
+    <ClInclude Include="DlgTrade.h" />
+    <ClInclude Include="DlgTxtAction.h" />
+    <ClInclude Include="DlgXp.h" />
+    <ClInclude Include="MenuGroup.h" />
+    <ClInclude Include="MenuPetAtk.h" />
+    <ClInclude Include="MenuTalk.h" />
+    <ClInclude Include="MyButton.h" />
+    <ClInclude Include="MyCheck.h" />
+    <ClInclude Include="MyCombo.h" />
+    <ClInclude Include="MyEdit.h" />
+    <ClInclude Include="MyEditRect.h" />
+    <ClInclude Include="MyGrid.h" />
+    <ClInclude Include="MyImage.h" />
+    <ClInclude Include="MyList.h" />
+    <ClInclude Include="MyPackButton.h" />
+    <ClInclude Include="MyProgress.h" />
+    <ClInclude Include="MyScrollButton.h" />
+    <ClInclude Include="MyShell.h" />
+    <ClInclude Include="MyShellDlg.h" />
+    <ClInclude Include="MySlider.h" />
+    <ClInclude Include="MyStatic.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="ServerStatus.h" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="TestStatic.h" />
+    <ClInclude Include="webbrowser.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="MyShell.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\MyShell.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="RES\Chip100.cur" />
+    <Image Include="RES\Chip1000.cur" />
+    <Image Include="RES\Chip10000.cur" />
+    <Image Include="res\cursor1.cur" />
+    <Image Include="RES\DelNpc.cur" />
+    <Image Include="RES\FacIn.cur" />
+    <Image Include="RES\FacOut.cur" />
+    <Image Include="RES\FrdAdd.cur" />
+    <Image Include="res\H_NS.CUR" />
+    <Image Include="RES\Marry.cur" />
+    <Image Include="RES\MyShell.ico" />
+    <Image Include="RES\NpcEquip.cur" />
+    <Image Include="res\sword.cur" />
+    <Image Include="RES\swordDown.cur" />
+    <Image Include="RES\TeamInvite.cur" />
+    <Image Include="RES\TeamJoin.cur" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\3DRole\3DRole.vcxproj">
+      <Project>{3BA2CCD0-89DD-427F-AF88-1810C21529B0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\3DGameMap\3DGameMap.vcxproj">
+      <Project>{057664FD-FDF7-4532-B1CD-273699F1F1AE}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\3DBaseCode\3DBaseCode.vcxproj">
+      <Project>{614CC203-CE64-4AA9-815E-3078ED26A100}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\C3_CORE_DLL\C3_CORE_DLL.vcxproj">
+      <Project>{9FD37B1B-48F0-4CB0-BB62-4A074C571DED}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\NDSound\NDSound.vcxproj">
+      <Project>{A9760F27-6ACE-4363-8A33-1CACAD21D658}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\DataModule\DataModule.vcxproj">
+      <Project>{1C956373-4971-4D75-BA73-8331872702FA}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

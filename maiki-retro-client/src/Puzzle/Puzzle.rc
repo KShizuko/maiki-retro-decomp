@@ -1,0 +1,307 @@
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "afxres.h"
+
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(65001)
+#endif
+
+#ifdef APSTUDIO_INVOKED
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\Puzzle.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""l.chs\\afxres.rc""          // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif
+
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\Puzzle.ico"
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 235, 55
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 Puzzle"
+FONT 9, "宋体"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
+    LTEXT           "Puzzle 1.0 版",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "版权所有 (C) 2003",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "确定",IDOK,178,7,50,14,WS_GROUP
+    EDITTEXT        IDC_EDIT_TEST,282,25,40,14,ES_AUTOHSCROLL
+END
+
+IDD_PUZZLE_DIALOG DIALOGEX 0, 0, 670, 427
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | 
+    WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Puzzle 2.0 (Edit)"
+FONT 9, "宋体"
+BEGIN
+    CONTROL         "左上",IDC_RADIO_LU,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP | WS_TABSTOP,539,343,32,10
+    CONTROL         "左下",IDC_RADIO_LD,"Button",BS_AUTORADIOBUTTON,571,343,
+                    32,10
+    CONTROL         "右上",IDC_RADIO_RU,"Button",BS_AUTORADIOBUTTON,602,343,
+                    32,10
+    CONTROL         "右下",IDC_RADIO_RD,"Button",BS_AUTORADIOBUTTON,633,343,
+                    32,10
+    CONTROL         "1",IDC_RADIO0,"Button",BS_AUTORADIOBUTTON | WS_GROUP | 
+                    WS_TABSTOP,7,413,20,10
+    CONTROL         "2",IDC_RADIO1,"Button",BS_AUTORADIOBUTTON,25,413,20,10
+    CONTROL         "4",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,45,413,20,10
+    CONTROL         "8",IDC_RADIO3,"Button",BS_AUTORADIOBUTTON,65,413,20,10
+    CONTROL         "16",IDC_RADIO4,"Button",BS_AUTORADIOBUTTON,84,413,24,10
+    CONTROL         "32",IDC_RADIO5,"Button",BS_AUTORADIOBUTTON,107,413,23,8
+    CONTROL         "64",IDC_RADIO7,"Button",BS_AUTORADIOBUTTON,131,413,24,
+                    10
+    PUSHBUTTON      "取消",IDCANCEL,475,38,50,14,NOT WS_VISIBLE,
+                    WS_EX_TRANSPARENT
+    CONTROL         135,IDC_MAIN_PIC,"Static",SS_BITMAP | SS_CENTERIMAGE | 
+                    SS_SUNKEN | WS_BORDER,0,0,534,402
+    PUSHBUTTON      "退出",IDC_BUTTON_EXIT,337,175,46,26,NOT WS_VISIBLE | 
+                    NOT WS_TABSTOP
+    PUSHBUTTON      "拾取",IDC_BUTTON_PICK,533,15,22,14
+    PUSHBUTTON      "打开",IDC_BUTTON_OPEN,533,0,22,14
+    CONTROL         "Slider1",IDC_SLIDER_MOUSESPEED,"msctls_trackbar32",
+                    TBS_AUTOTICKS | TBS_TOP | TBS_ENABLESELRANGE,374,403,109,
+                    22
+    CONTROL         "地图",IDC_CHECK_MINIMAP,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,164,413,30,10
+    CONTROL         "网格",IDC_CHECK_GRID,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,194,413,30,10
+    CONTROL         "坐标",IDC_CHECK_POS,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,223,413,28,10
+    GROUPBOX        "缩小倍数",IDC_STATIC,1,403,155,22
+    GROUPBOX        "显示控制",IDC_STATIC,161,403,172,22
+    LISTBOX         IDC_LIST_PIC,533,32,71,225,LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "小图",IDC_CHECK_PIC,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,252,413,32,10
+    LTEXT           "鼠标敏感",IDC_STATIC,337,412,34,8
+    PUSHBUTTON      "填充",IDC_BUTTON_FILL,558,15,22,14
+    PUSHBUTTON      "清除",IDC_BUTTON_CLEAR,581,15,22,14
+    CONTROL         "小图跟随",IDC_CHECK_FOLLOW,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,283,413,48,10
+    LISTBOX         IDC_LIST_LAYER,533,259,136,79,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL | 
+                    WS_TABSTOP
+    PUSHBUTTON      "合并",IDC_BUTTON_COMBIN_LAYER,534,356,32,14
+    PUSHBUTTON      "添加",IDC_BUTTON_ADD_LAYER,568,356,32,14
+    PUSHBUTTON      "删除",IDC_BUTTON_DELLAYER,602,356,32,14
+    PUSHBUTTON      "调整",IDC_BUTTON_SETLAYER,635,356,32,14
+    PUSHBUTTON      "存储",IDC_BUTTON_SAVE,557,0,22,14
+    PUSHBUTTON      "新建",IDC_BUTTON_NEW,581,0,22,14
+    EDITTEXT        IDC_EDIT_ANI,533,385,136,14,ES_AUTOHSCROLL
+    LTEXT           "设置Ani目录：",IDC_STATIC,535,373,53,8
+    PUSHBUTTON      "设定",IDC_BUTTON_SET_ANI,593,371,26,14
+    EDITTEXT        IDC_EDIT_ROLLSPEEDY,542,413,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ROLLSPEEDX,541,400,40,14,ES_AUTOHSCROLL
+    LTEXT           "X轴卷动速度:",IDC_STATIC,483,403,49,8
+    LTEXT           "Y轴卷动速度:",IDC_STATIC,483,417,49,8
+    PUSHBUTTON      "设定",IDC_BUTTON_SETROLLSPEED,583,401,30,12
+    PUSHBUTTON      "卷动",IDC_BUTTON_ROLL,583,413,30,12
+    COMBOBOX        IDC_COMBO_SIZE,617,401,52,73,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "底色",IDC_BUTTON_BGCOLOR,639,415,30,12
+    PUSHBUTTON      "统计",IDC_BUTTON_COUNT,614,413,23,14
+    PUSHBUTTON      "选择模式",IDC_BUTTONMODE,624,371,46,14
+    LTEXT           "V1:",IDC_STATIC,609,49,14,10
+    EDITTEXT        IDC_EDIT_V1,624,47,44,14,ES_AUTOHSCROLL
+    LTEXT           "V2:",IDC_STATIC,609,67,14,10
+    EDITTEXT        IDC_EDIT_V2,624,65,44,14,ES_AUTOHSCROLL
+    LTEXT           "V3:",IDC_STATIC,608,84,14,10
+    EDITTEXT        IDC_EDIT_V3,624,82,44,14,ES_AUTOHSCROLL
+    LTEXT           "V4:",IDC_STATIC,608,100,14,10
+    EDITTEXT        IDC_EDIT_V4,624,98,44,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "应用",IDC_BUTTON_APPLY,622,119,25,13
+    CONTROL         "第一层",IDC_RADIO_FIRSTLAYER,"Button",
+                    BS_AUTORADIOBUTTON,613,14,44,10
+    CONTROL         "第二层",IDC_RADIO_SECONDLAYER,"Button",
+                    BS_AUTORADIOBUTTON,613,29,46,10
+END
+
+IDD_DIALOG_NEW DIALOG DISCARDABLE  0, 0, 156, 49
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "新建平图文档"
+FONT 10, "System"
+BEGIN
+    PUSHBUTTON      "新建",IDC_BUTTON_NEW,0,34,75,14
+    EDITTEXT        IDC_EDIT_H,27,0,128,14,ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EDIT_W,27,16,128,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "高度：",IDC_STATIC,2,4,25,8
+    LTEXT           "宽度：",IDC_STATIC,2,18,25,8
+    PUSHBUTTON      "取消",IDC_BUTTON2,81,34,75,14
+END
+
+IDD_DIALOG_NEWPUZZLE DIALOG DISCARDABLE  0, 0, 156, 64
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "新建文档"
+FONT 10, "System"
+BEGIN
+    PUSHBUTTON      "新建",IDOK,0,46,75,14
+    EDITTEXT        IDC_EDIT_H,27,0,128,14,ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EDIT_W,27,16,128,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "高度：",IDC_STATIC,2,4,25,8
+    LTEXT           "宽度：",IDC_STATIC,2,18,25,8
+    PUSHBUTTON      "取消",IDCANCEL,81,46,75,14
+    LTEXT           "注意：宽度和高度取值范围在1－1024之间.",IDC_STATIC,3,36,
+                    150,8
+END
+
+IDD_DIALOG_EXIT DIALOG DISCARDABLE  0, 0, 185, 32
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Puzzle【退出确认按钮】"
+FONT 10, "System"
+BEGIN
+    DEFPUSHBUTTON   "我已经保存工作并确认要退出编辑器。",IDOK,1,2,182,14
+    DEFPUSHBUTTON   "我还要继续我的拼图编辑工作。",IDCANCEL,1,17,182,14
+END
+
+
+#ifndef _MAC
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "\0"
+            VALUE "FileDescription", "Puzzle Microsoft 基础类应用程序\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "Puzzle\0"
+            VALUE "LegalCopyright", "版权所有 (C) 2003\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "Puzzle.EXE\0"
+            VALUE "ProductName", "Puzzle 应用程序\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+#endif
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+
+    IDD_PUZZLE_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 663
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 420
+    END
+
+    IDD_DIALOG_NEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 149
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 42
+    END
+
+    IDD_DIALOG_NEWPUZZLE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 149
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 57
+    END
+
+    IDD_DIALOG_EXIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 178
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 25
+    END
+END
+#endif
+
+IDR_MENU MENU DISCARDABLE 
+BEGIN
+    POPUP "文件"
+    BEGIN
+        MENUITEM "打开",                        ID_MENUITEM_OPEN
+        MENUITEM "保存",                        ID_MENUITEM32772
+        MENUITEM "退出",                        ID_MENUITEM_EXIT
+    END
+END
+
+IDB_BITMAP1             BITMAP  DISCARDABLE     "res\\7_1767.BMP"
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_ABOUTBOX            "关于 Puzzle(&A)..."
+END
+
+#endif
+
+#ifndef APSTUDIO_INVOKED
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE 4, 2
+#pragma code_page(936)
+#endif
+#include "res\Puzzle.rc2"
+#include "l.chs\afxres.rc"
+#endif
+
+#endif
+

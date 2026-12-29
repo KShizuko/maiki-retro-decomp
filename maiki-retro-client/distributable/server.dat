@@ -1,0 +1,10 @@
+[Header]
+GroupAmount=1
+Group1=Cities
+
+[Group1]
+ServerAmount=1
+
+Server1=MaikiRetro
+Ip1=127.0.0.1
+Pic1=Server1

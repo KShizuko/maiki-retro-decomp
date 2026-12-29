@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{614CC203-CE64-4AA9-815E-3078ED26A100}</ProjectGuid>
+    <RootNamespace>3DBaseCode</RootNamespace>
+    <ProjectName>3DBaseCode</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>false</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\C3_CORE_DLL\include;..\3DRole;..\3DRole\Network;..\3DGameMap;..\datamodule;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_LIB_LOCAL_VERSION;_ARHUN_DEBUG;_ANALYSIS_ON;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>ND_DSP_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <UndefinePreprocessorDefinitions>NDEBUG;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><ForcedIncludeFiles>..\Shims\RuntimeNumber.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="3DEffect.cpp" />
+    <ClCompile Include="3DHead.cpp" />
+    <ClCompile Include="3DSimpleObj.cpp" />
+    <ClCompile Include="AlphaMask.cpp" />
+    <ClCompile Include="astar.cpp" />
+    <ClCompile Include="BaseFunc.cpp" />
+    <ClCompile Include="DataControlAni.cpp" />
+    <ClCompile Include="Game3DEffect.cpp" />
+    <ClCompile Include="Game3DEffectEx.cpp" />
+    <ClCompile Include="GameDataSet.cpp" />
+    <ClCompile Include="m_map.cpp" />
+    <ClCompile Include="MyTimer.cpp" />
+    <ClCompile Include="ND_Bitmap.cpp" />
+    <ClCompile Include="NetStringPacker.cpp" />
+    <ClCompile Include="Physics.cpp" />
+    <ClCompile Include="StrRes.cpp" />
+    <ClCompile Include="TxtMsgSet.cpp" />
+    <ClCompile Include="WinKey.cpp" />
+    <ClCompile Include="3DStatuary.cpp" />
+    <ClCompile Include="3DTarget.cpp" />
+    <ClCompile Include="3DTaskNpc.cpp" />
+    <ClCompile Include="BoothNpc.cpp" />
+    <ClCompile Include="DiceView.cpp" />
+    <ClCompile Include="IRoleView.cpp" />
+    <ClCompile Include="MagicItem.cpp" />
+    <ClCompile Include="SynStone.cpp" />
+    <ClCompile Include="3DArmet.cpp" />
+    <ClCompile Include="3DArmor.cpp" />
+    <ClCompile Include="3DMantle.cpp" />
+    <ClCompile Include="3DMount.cpp" />
+    <ClCompile Include="3DRole.cpp" />
+    <ClCompile Include="3DRoleData.cpp" />
+    <ClCompile Include="3DRolePart.cpp" />
+    <ClCompile Include="3DWeapon.cpp" />
+    <ClCompile Include="GameInput.cpp" />
+    <ClCompile Include="Ani.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="3DEffect.h" />
+    <ClInclude Include="3DHead.h" />
+    <ClInclude Include="3DSimpleObj.h" />
+    <ClInclude Include="AlphaMask.h" />
+    <ClInclude Include="astar.h" />
+    <ClInclude Include="BaseFunc.h" />
+    <ClInclude Include="DataControlAni.h" />
+    <ClInclude Include="error_code.h" />
+    <ClInclude Include="Game3DEffect.h" />
+    <ClInclude Include="Game3DEffectEx.h" />
+    <ClInclude Include="GameDataSet.h" />
+    <ClInclude Include="m_map.h" />
+    <ClInclude Include="Mouse.h" />
+    <ClInclude Include="MyTimer.h" />
+    <ClInclude Include="ND_Bitmap.h" />
+    <ClInclude Include="NetStringPacker.h" />
+    <ClInclude Include="Physics.h" />
+    <ClInclude Include="StrRes.h" />
+    <ClInclude Include="template.h" />
+    <ClInclude Include="TxtMsgSet.h" />
+    <ClInclude Include="3DStatuary.h" />
+    <ClInclude Include="3DTarget.h" />
+    <ClInclude Include="3DTaskNpc.h" />
+    <ClInclude Include="BoothNpc.h" />
+    <ClInclude Include="DiceView.h" />
+    <ClInclude Include="IRoleView.h" />
+    <ClInclude Include="MagicItem.h" />
+    <ClInclude Include="SynStone.h" />
+    <ClInclude Include="3DArmet.h" />
+    <ClInclude Include="3DArmor.h" />
+    <ClInclude Include="3DMantle.h" />
+    <ClInclude Include="3DMount.h" />
+    <ClInclude Include="3DRole.h" />
+    <ClInclude Include="3DRoleData.h" />
+    <ClInclude Include="3DRolePart.h" />
+    <ClInclude Include="3DWeapon.h" />
+    <ClInclude Include="GameInput.h" />
+    <ClInclude Include="Ani.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

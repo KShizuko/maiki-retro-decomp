@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{38DAC207-0658-47F4-9A40-8E7827B542C5}</ProjectGuid>
+    <RootNamespace>Architect</RootNamespace>
+    <ProjectName>Architect</ProjectName>
+    <Keyword>MFCProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\DataModule;..\C3_CORE_DLL\include;..\3DGameMap;..\3DRole;..\3DRole\Network;..\3dbasecode;..\ndsound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>ws2_32.lib;netapi32.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>_ANALYSIS_ON;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><ForcedIncludeFiles>..\Shims\RuntimeNumber.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Shims\RuntimeClock.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="..\Shims\RuntimeStart.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Architect.cpp" />
+    <ClCompile Include="ArchitectDlg.cpp" />
+    <ClCompile Include="ArchitectMain.cpp" />
+    <ClCompile Include="CoverDialog.cpp" />
+    <ClCompile Include="DialogEffect.cpp" />
+    <ClCompile Include="DialogExit.cpp" />
+    <ClCompile Include="DialogForePlayer.cpp" />
+    <ClCompile Include="DialogNew.cpp" />
+    <ClCompile Include="DialogRegion.cpp" />
+    <ClCompile Include="DialogResource.cpp" />
+    <ClCompile Include="DialogSceneLayer.cpp" />
+    <ClCompile Include="DialogSetView.cpp" />
+    <ClCompile Include="DialogSound.cpp" />
+    <ClCompile Include="DlgCoverList.cpp" />
+    <ClCompile Include="StdAfx.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="TerrainDialog.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Architect.h" />
+    <ClInclude Include="ArchitectDlg.h" />
+    <ClInclude Include="CoverDialog.h" />
+    <ClInclude Include="DialogEffect.h" />
+    <ClInclude Include="DialogExit.h" />
+    <ClInclude Include="DialogForePlayer.h" />
+    <ClInclude Include="DialogNew.h" />
+    <ClInclude Include="DialogRegion.h" />
+    <ClInclude Include="DialogResource.h" />
+    <ClInclude Include="DialogSceneLayer.h" />
+    <ClInclude Include="DialogSetView.h" />
+    <ClInclude Include="DialogSound.h" />
+    <ClInclude Include="DlgCoverList.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="TerrainDialog.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Architect.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\Architect.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\7_1767.BMP" />
+    <Image Include="res\Architect.ico" />
+    <Image Include="res\cur00001.cur" />
+    <Image Include="res\cursor_c.cur" />
+    <Image Include="res\cursor_p.cur" />
+    <Image Include="res\cursor_s.cur" />
+    <Image Include="res\sword.cur" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\3DGameMap\3DGameMap.vcxproj">
+      <Project>{057664FD-FDF7-4532-B1CD-273699F1F1AE}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\3DBaseCode\3DBaseCode.vcxproj">
+      <Project>{614CC203-CE64-4AA9-815E-3078ED26A100}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\C3_CORE_DLL\C3_CORE_DLL.vcxproj">
+      <Project>{9FD37B1B-48F0-4CB0-BB62-4A074C571DED}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\NDSound\NDSound.vcxproj">
+      <Project>{A9760F27-6ACE-4363-8A33-1CACAD21D658}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\3DRole\3DRole.vcxproj">
+      <Project>{3BA2CCD0-89DD-427F-AF88-1810C21529B0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\DataModule\DataModule.vcxproj">
+      <Project>{1C956373-4971-4D75-BA73-8331872702FA}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

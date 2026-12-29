@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{057664FD-FDF7-4532-B1CD-273699F1F1AE}</ProjectGuid>
+    <RootNamespace>3DGameMap</RootNamespace>
+    <ProjectName>3DGameMap</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>false</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\c3_core_dll\include;..\3DBaseCode;..\3DRole;..\3DRole\Network;..\ndsound;..\datamodule;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>ND_DSP_DEBUG;_LIB;_ARHUN_DEBUG;_ANALYSIS_ON;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <UndefinePreprocessorDefinitions>NDEBUG;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\c3_core_dll\include;..\3DBaseCode;..\3DRole;..\3DRole\Network;..\3DGameMap;..\ndsound;..\datamodule;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_LIB;_ARHUN_DEBUG;_ANALYSIS_ON;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><ForcedIncludeFiles>..\Shims\RuntimeNumber.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AirBubble.cpp" />
+    <ClCompile Include="Cloud.cpp" />
+    <ClCompile Include="FireBug.cpp" />
+    <ClCompile Include="fish.cpp" />
+    <ClCompile Include="FloorLayer.cpp" />
+    <ClCompile Include="HellFire.cpp" />
+    <ClCompile Include="MapLayer.cpp" />
+    <ClCompile Include="PatternRose.cpp" />
+    <ClCompile Include="Rose.cpp" />
+    <ClCompile Include="SkyLayer.cpp" />
+    <ClCompile Include="SkyRose.cpp" />
+    <ClCompile Include="Weather.cpp" />
+    <ClCompile Include="InteractiveLayer.cpp" />
+    <ClCompile Include="SceneLayer.cpp" />
+    <ClCompile Include="SurfaceLayer.cpp" />
+    <ClCompile Include="TerrainLayer.cpp" />
+    <ClCompile Include="2DMapCoverObj.cpp" />
+    <ClCompile Include="2DMapItem.cpp" />
+    <ClCompile Include="2DMapObj.cpp" />
+    <ClCompile Include="2DMapPuzzleObj.cpp" />
+    <ClCompile Include="2DMapRegion.cpp" />
+    <ClCompile Include="2DMapSceneObj.cpp" />
+    <ClCompile Include="2DMapTerrainObj.cpp" />
+    <ClCompile Include="2DMapTerrainObjPart.cpp" />
+    <ClCompile Include="3DMagicMapItem.cpp" />
+    <ClCompile Include="3DMapEffect.cpp" />
+    <ClCompile Include="3DMapEffectNew.cpp" />
+    <ClCompile Include="3DMapItem.cpp" />
+    <ClCompile Include="3DMapObj.cpp" />
+    <ClCompile Include="3DMapSimpleObj.cpp" />
+    <ClCompile Include="MapSound.cpp" />
+    <ClCompile Include="MagicEffectManager.cpp" />
+    <ClCompile Include="MapItemManager.cpp" />
+    <ClCompile Include="TerrainEffectManager.cpp" />
+    <ClCompile Include="TerrainObjManager.cpp" />
+    <ClCompile Include="3DGameMap.cpp" />
+    <ClCompile Include="AStar.cpp" />
+    <ClCompile Include="MapInfo.cpp" />
+    <ClCompile Include="MapManager.cpp" />
+    <ClCompile Include="MapRes.cpp" />
+    <ClCompile Include="Radar.cpp" />
+    <ClCompile Include="MagicEffect.cpp" />
+    <ClCompile Include="MagicEffectArrow.cpp" />
+    <ClCompile Include="Layer.cpp" />
+    <ClCompile Include="Path.cpp" />
+    <ClCompile Include="PuzzleBmp.cpp" />
+    <ClCompile Include="PuzzleBmpEX.cpp" />
+    <ClCompile Include="AniInfoView.cpp" />
+    <ClCompile Include="IInfoView.cpp" />
+    <ClCompile Include="InfoViewManager.cpp" />
+    <ClCompile Include="StringInfoView.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Layer.h" />
+    <ClInclude Include="Path.h" />
+    <ClInclude Include="AirBubble.h" />
+    <ClInclude Include="Cloud.h" />
+    <ClInclude Include="FireBug.h" />
+    <ClInclude Include="fish.h" />
+    <ClInclude Include="FloorLayer.h" />
+    <ClInclude Include="HellFire.h" />
+    <ClInclude Include="PatternRose.h" />
+    <ClInclude Include="Rose.h" />
+    <ClInclude Include="SkyLayer.h" />
+    <ClInclude Include="SkyRose.h" />
+    <ClInclude Include="Weather.h" />
+    <ClInclude Include="InteractiveLayer.h" />
+    <ClInclude Include="MapLayer.h" />
+    <ClInclude Include="SceneLayer.h" />
+    <ClInclude Include="SURFACELAYER.H" />
+    <ClInclude Include="TerrainLayer.h" />
+    <ClInclude Include="2DMapCoverObj.h" />
+    <ClInclude Include="2DMapItem.h" />
+    <ClInclude Include="2DMapObj.h" />
+    <ClInclude Include="2DMapPuzzleObj.h" />
+    <ClInclude Include="2DMapRegion.h" />
+    <ClInclude Include="2DMapSceneObj.h" />
+    <ClInclude Include="2DMapTerrainObj.h" />
+    <ClInclude Include="2DMapTerrainObjPart.h" />
+    <ClInclude Include="3DMagicMapItem.h" />
+    <ClInclude Include="3DMapEffect.h" />
+    <ClInclude Include="3DMapEffectNew.h" />
+    <ClInclude Include="3DMapItem.h" />
+    <ClInclude Include="3DMapObj.h" />
+    <ClInclude Include="3DMapSimpleObj.h" />
+    <ClInclude Include="MapObj.h" />
+    <ClInclude Include="MapSound.h" />
+    <ClInclude Include="MagicEffectManager.h" />
+    <ClInclude Include="MapItemManager.h" />
+    <ClInclude Include="TerrainEffectManager.h" />
+    <ClInclude Include="TerrainObjManager.h" />
+    <ClInclude Include="3DGameMap.h" />
+    <ClInclude Include="Radar.h" />
+    <ClInclude Include="MagicEffect.h" />
+    <ClInclude Include="PuzzleBmp.h" />
+    <ClInclude Include="PuzzleBmpEX.h" />
+    <ClInclude Include="AniInfoView.h" />
+    <ClInclude Include="IInfoView.h" />
+    <ClInclude Include="InfoViewManager.h" />
+    <ClInclude Include="StringInfoView.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

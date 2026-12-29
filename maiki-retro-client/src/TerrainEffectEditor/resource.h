@@ -1,0 +1,67 @@
+#define IDD_TERRAINEFFECTEDITOR_DIALOG  102
+#define IDR_MAINFRAME                   128
+#define IDD_DIALOG_EXIT                 129
+#define IDI_ICON_PLAY                   130
+#define IDI_ICON_STOP                   131
+#define IDD_DIALOG_HERO                 132
+#define IDB_BITMAP1                     135
+#define IDD_DIALOG_NEW                  139
+#define IDC_MAIN_PIC                    1001
+#define IDC_BUTTON_TOCENTEL             1006
+#define IDC_LIST                        1009
+#define IDC_BUTTON_ADD                  1010
+#define IDC_BUTTON_LOAD                 1011
+#define IDC_BUTTON_SAVE                 1012
+#define IDC_LIST_EDIT                   1014
+#define IDC_CHECK_CELL                  1015
+#define IDC_BUTTON_FLASH                1016
+#define IDC_EDIT_DELAY                  1017
+#define IDC_EDIT_OFFSETX                1018
+#define IDC_EDIT_LIFE                   1019
+#define IDC_EDIT_OFFSETY                1021
+#define IDC_BUTTON1                     1022
+#define IDC_BUTTON2                     1023
+#define IDC_BUTTON_DEL                  1024
+#define IDC_BUTTON4                     1025
+#define IDC_BB_STOP                     1026
+#define IDC_BB_PLAYER                   1027
+#define IDC_BUTTON_PLAY                 1028
+#define IDC_BUTTON_STOP                 1029
+#define IDC_BUTTON_SET                  1030
+#define IDC_BUTTON7                     1031
+#define IDC_BUTTON_NEW                  1032
+#define IDC_COMBO_S                     1034
+#define IDC_COMBO_D                     1035
+#define IDC_BUTTON_M1                   1036
+#define IDC_BUTTON_M2                   1037
+#define IDC_BUTTON_M3                   1038
+#define IDC_BUTTON_M4                   1039
+#define IDC_BUTTON_UPDATETOFILE         1040
+#define IDC_BUTTON_HERO                 1046
+#define IDC_LIST_WEAPON                 1047
+#define IDC_LIST_ACTION                 1048
+#define IDC_LIST_ARMOR                  1049
+#define IDC_BUTTON_MAN                  1050
+#define IDC_BUTTON_WOMAN                1051
+#define IDC_LIST_PART                   1057
+#define IDC_RADIO_G                     1059
+#define IDC_RADIO_H                     1060
+#define IDC_RADIO_W                     1061
+#define IDC_BUTTON_ALL                  1062
+#define IDC_BUTTON_SELECT               1063
+#define IDC_BUTTON_LOADDMAP             1065
+#define IDC_SLIDER_ZOOM                 1067
+#define IDC_STATIC_ZOOM                 1068
+#define IDC_BUTTON_CLONEPLYAER          1069
+#define IDC_LIST_VMESH                  1070
+#define IDC_BUTTON_EDITRECOVER          1071
+#define IDC_BUTTON_EDITCPOY             1072
+
+#ifdef APSTUDIO_INVOKED
+#ifndef APSTUDIO_READONLY_SYMBOLS
+#define _APS_NEXT_RESOURCE_VALUE        135
+#define _APS_NEXT_COMMAND_VALUE         32771
+#define _APS_NEXT_CONTROL_VALUE         1073
+#define _APS_NEXT_SYMED_VALUE           101
+#endif
+#endif

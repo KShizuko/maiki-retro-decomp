@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9FD37B1B-48F0-4CB0-BB62-4A074C571DED}</ProjectGuid>
+    <RootNamespace>C3_CORE_DLL</RootNamespace>
+    <ProjectName>C3_CORE_DLL</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>false</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_USRDLL;C3_CORE_DLL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>winmm.lib;d3d9.lib;windowscodecs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="source\c3_camera.cpp" />
+    <ClCompile Include="source\c3_capscreen.cpp" />
+    <ClCompile Include="source\c3_common.cpp" />
+    <ClCompile Include="source\c3_datafile.cpp" />
+    <ClCompile Include="source\c3_font.cpp" />
+    <ClCompile Include="source\c3_key.cpp" />
+    <ClCompile Include="source\c3_main.cpp" />
+    <ClCompile Include="source\c3_omni.cpp" />
+    <ClCompile Include="source\c3_phy.cpp" />
+    <ClCompile Include="source\c3_ptcl.cpp" />
+    <ClCompile Include="source\c3_scene.cpp" />
+    <ClCompile Include="source\c3_shape.cpp" />
+    <ClCompile Include="source\c3_sprite.cpp" />
+    <ClCompile Include="source\c3_texture.cpp" />
+    <ClCompile Include="source\DnFile.cpp" />
+    <ClCompile Include="source\d3dx8compat.cpp" />
+    <ClCompile Include="source\jpegenc.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\c3_camera.h" />
+    <ClInclude Include="include\c3_capscreen.h" />
+    <ClInclude Include="include\c3_common.h" />
+    <ClInclude Include="include\c3_datafile.h" />
+    <ClInclude Include="include\c3_font.h" />
+    <ClInclude Include="include\c3_key.h" />
+    <ClInclude Include="include\c3_main.h" />
+    <ClInclude Include="include\c3_d3d9.h" />
+    <ClInclude Include="include\d3dx8.h" />
+    <ClInclude Include="include\d3dx8math.h" />
+    <ClInclude Include="include\jpegenc.h" />
+    <ClInclude Include="include\c3_omni.h" />
+    <ClInclude Include="include\c3_phy.h" />
+    <ClInclude Include="include\c3_ptcl.h" />
+    <ClInclude Include="include\c3_scene.h" />
+    <ClInclude Include="include\c3_shape.h" />
+    <ClInclude Include="include\c3_sprite.h" />
+    <ClInclude Include="include\c3_texture.h" />
+    <ClInclude Include="include\DnFile.h" />
+    <ClInclude Include="include\ijl.h" />
+    <ClInclude Include="include\MyDataFile.h" />
+    <ClInclude Include="include\NvTriStrip.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

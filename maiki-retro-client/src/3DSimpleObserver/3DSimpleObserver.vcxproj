@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{672D8D15-BC1B-44B0-A21B-4D50642D9E4D}</ProjectGuid>
+    <RootNamespace>3DSimpleObserver</RootNamespace>
+    <ProjectName>3DSimpleObserver</ProjectName>
+    <Keyword>MFCProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-client.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\C3_CORE_DLL\include;..\3DGameMap;..\3DRole;..\3DRole\Network;..\3dbasecode;..\ndsound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>ws2_32.lib;netapi32.lib;winmm.lib;dinput8.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile><AdditionalIncludeDirectories>..\datamodule;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\datamodule;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><ForcedIncludeFiles>..\Shims\RuntimeNumber.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Shims\RuntimeClock.cpp" />
+    <ClCompile Include="..\Shims\RuntimeStart.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="3DSimpleObserver.cpp" />
+    <ClCompile Include="3DSimpleObserverDlg.cpp" />
+    <ClCompile Include="StdAfx.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="3DSimpleObserver.h" />
+    <ClInclude Include="3DSimpleObserverDlg.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="StdAfx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="3DSimpleObserver.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\3DSimpleObserver.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\3DSimpleObserver.ico" />
+    <Image Include="res\7_1767.BMP" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\3DRole\3DRole.vcxproj">
+      <Project>{3BA2CCD0-89DD-427F-AF88-1810C21529B0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\3DGameMap\3DGameMap.vcxproj">
+      <Project>{057664FD-FDF7-4532-B1CD-273699F1F1AE}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\3DBaseCode\3DBaseCode.vcxproj">
+      <Project>{614CC203-CE64-4AA9-815E-3078ED26A100}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\C3_CORE_DLL\C3_CORE_DLL.vcxproj">
+      <Project>{9FD37B1B-48F0-4CB0-BB62-4A074C571DED}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\NDSound\NDSound.vcxproj">
+      <Project>{A9760F27-6ACE-4363-8A33-1CACAD21D658}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\DataModule\DataModule.vcxproj">
+      <Project>{1C956373-4971-4D75-BA73-8331872702FA}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
